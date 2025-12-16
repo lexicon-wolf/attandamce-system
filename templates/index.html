@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance System</title>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .box {
+            background: #fff;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .class-box {
+            background: #e3f2fd;
+            border-left: 6px solid #2196f3;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .present-box {
+            background: #f1f8e9;
+            border-left: 6px solid #4caf50;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #3f3d56;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .table-wrap {
+            max-height: 420px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+
+        th {
+            background: #f0f0f0;
+            position: sticky;
+            top: 0;
+        }
+
+        .P { color: green; font-weight: bold; }
+        .A { color: red; font-weight: bold; }
+
+        textarea { display: none; }
+
+        .footer {
+            text-align: center;
+            padding: 10px;
+            margin-top: 15px;
+            background: rgba(255,255,255,0.85);
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        function copyAP() {
+            const box = document.getElementById("apBox");
+            box.style.display = "block";
+            box.select();
+            document.execCommand("copy");
+            box.style.display = "none";
+            alert("Only A / P copied successfully ✅");
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <div class="box">
+        <h2>📋 Attendance System</h2>
+
+        {% if selected_class %}
+        <div class="class-box">
+            🎓 Selected Class: {{ selected_class }}
+        </div>
+        {% endif %}
+
+        {% if present_list %}
+        <div class="present-box">
+            <strong>Present numbers you entered:</strong><br>
+            {{ present_list | join(", ") }}
+        </div>
+        {% endif %}
+
+        <div class="grid">
+            <!-- LEFT -->
+            <form method="POST">
+                <label>Select Class</label>
+                <select name="division" required>
+                    {% for d in divisions %}
+                    <option value="{{ d }}">{{ d }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Present Students (2 or 3 digit, space separated)</label>
+                <input type="text" name="digits" placeholder="12 18 118" required>
+
+                <button type="submit">Generate</button>
+                <button type="button" onclick="copyAP()">📋 Copy A / P Only</button>
+            </form>
+
+            <!-- RIGHT -->
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Enrollment</th>
+                        <th>Status</th>
+                    </tr>
+                    {% for r in rows %}
+                    <tr>
+                        <td>{{ r[0] }}</td>
+                        <td class="{{ r[1] }}">{{ r[1] }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <textarea id="apBox">{{ ap_only }}</textarea>
+    </div>
+</div>
+
+<div class="footer">
+    Developed by <strong>Professor Parth Patel</strong> 👨‍🏫
+</div>
+
+</body>
+</html>
